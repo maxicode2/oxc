@@ -1,3 +1,5 @@
+#![feature(deref_pure_trait)]
+
 //! # ⚓ Oxc Memory Allocator
 //!
 //! Oxc uses a bump-based memory arena for faster AST allocations.

@@ -8,7 +8,7 @@ use std::{
     hash::{Hash, Hasher},
     marker::PhantomData,
     mem,
-    ops::{Deref, DerefMut},
+    ops::{Deref, DerefMut, DerefPure},
     ptr::{self, NonNull},
 };
 
@@ -233,6 +233,9 @@ impl<'alloc, T> Box<'alloc, [T]> {
         unsafe { mem::transmute::<&mut [T], &'alloc mut [T]>(r) }
     }
 }
+
+// SAFETY: `Deref::deref` just reads an internal pointer value, therefore it is pure.
+unsafe impl<T: ?Sized> DerefPure for Box<'_, T> {}
 
 impl<T: ?Sized> Deref for Box<'_, T> {
     type Target = T;

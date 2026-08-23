@@ -2270,6 +2270,12 @@ impl<'a, T: 'a, A: Alloc> ops::DerefMut for Vec<'a, T, A> {
     }
 }
 
+/// SAFETY: `deref` and `deref_mut` only read `RawVec`'s `ptr` and `len` fields.
+/// `RawVec` contains no interior mutability, and all mutators take `&mut self`,
+/// so successive calls without intervening mutation return the same place,
+/// and neither call alters the `Vec` itself.
+unsafe impl<'a, T: 'a, A: Alloc> ops::DerefPure for Vec<'a, T, A> {}
+
 impl<'a, T: 'a, A: Alloc> IntoIterator for Vec<'a, T, A> {
     type Item = T;
     type IntoIter = IntoIter<'a, T>;

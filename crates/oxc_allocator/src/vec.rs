@@ -385,6 +385,9 @@ impl<'alloc, T> Vec<'alloc, T> {
     }
 }
 
+// SAFETY: `Deref::deref` just reads an internal pointer value, therefore it is pure.
+unsafe impl<T> ops::DerefPure for Vec<'_, T> {}
+
 impl<'alloc, T> ops::Deref for Vec<'alloc, T> {
     type Target = InnerVec<'alloc, T>;
 
